@@ -1,0 +1,497 @@
+/* ==========================================
+   PHISHGUARD AI AUTHENTICATION PAGE
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:#071320;
+
+    color:white;
+
+    overflow:hidden;
+
+}
+
+/* ==========================================
+   Animated Background
+========================================== */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    radial-gradient(circle at top left,#00bfff22,transparent 40%),
+    radial-gradient(circle at bottom right,#0066ff22,transparent 40%),
+    linear-gradient(135deg,#06111f,#08192d);
+
+    z-index:-3;
+
+}
+
+/* ==========================================
+   Grid Overlay
+========================================== */
+
+.grid{
+
+    position:fixed;
+
+    inset:0;
+
+    background-image:
+
+    linear-gradient(rgba(0,180,255,.08) 1px,transparent 1px),
+
+    linear-gradient(90deg,rgba(0,180,255,.08) 1px,transparent 1px);
+
+    background-size:45px 45px;
+
+    animation:gridMove 18s linear infinite;
+
+    z-index:-2;
+
+}
+
+@keyframes gridMove{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+    to{
+
+        transform:translateY(45px);
+
+    }
+
+}
+
+/* ==========================================
+   Main Container
+========================================== */
+
+.container{
+
+    width:100%;
+
+    height:100vh;
+
+    display:flex;
+
+}
+
+/* ==========================================
+   Left Side
+========================================== */
+
+.left-panel{
+
+    width:50%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    padding:80px;
+
+}
+
+/* ==========================================
+   Right Side
+========================================== */
+
+.right-panel{
+
+    width:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+}
+/* ==========================================
+   Logo
+========================================== */
+
+.logo{
+
+    margin-bottom:60px;
+
+}
+
+.logo i{
+
+    font-size:80px;
+
+    color:#23d8ff;
+
+    margin-bottom:20px;
+
+    text-shadow:
+    0 0 15px #23d8ff,
+    0 0 35px #23d8ff;
+
+    display:block;
+
+}
+
+.logo h1{
+
+    font-size:48px;
+
+    font-weight:700;
+
+    margin-bottom:15px;
+
+}
+
+.logo p{
+
+    color:#cfd8dc;
+
+    font-size:18px;
+
+    line-height:1.7;
+
+}
+
+/* ==========================================
+   Features
+========================================== */
+
+.features{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:22px;
+
+}
+
+.feature{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    font-size:18px;
+
+}
+
+.feature i{
+
+    color:#25d4ff;
+
+    width:30px;
+
+    font-size:22px;
+
+}
+
+/* ==========================================
+   Statistics Cards
+========================================== */
+
+.stats{
+
+    display:flex;
+
+    gap:20px;
+
+    margin-top:55px;
+
+}
+
+.card{
+
+    flex:1;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:18px;
+
+    padding:25px;
+
+    text-align:center;
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 0 25px rgba(0,180,255,.25);
+
+}
+
+.card h2{
+
+    color:#23d8ff;
+
+    font-size:34px;
+
+}
+
+.card p{
+
+    margin-top:10px;
+
+    color:#d8d8d8;
+
+}
+
+/* ==========================================
+   Login Card
+========================================== */
+
+.login-card{
+
+    width:430px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:25px;
+
+    padding:45px;
+
+    box-shadow:
+    0 0 40px rgba(0,170,255,.18);
+
+}
+
+.login-card h2{
+
+    text-align:center;
+
+    font-size:32px;
+
+    margin-bottom:10px;
+
+}
+
+.login-card p{
+
+    text-align:center;
+
+    color:#d7d7d7;
+
+    margin-bottom:35px;
+
+}
+/* ==========================================
+   Input Fields
+========================================== */
+
+.input-box{
+
+    position:relative;
+
+    margin-bottom:22px;
+
+}
+
+.input-box input{
+
+    width:100%;
+
+    padding:16px 50px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    font-size:15px;
+
+}
+
+.input-box input::placeholder{
+
+    color:#cfd8dc;
+
+}
+
+.input-box i:first-child{
+
+    position:absolute;
+
+    left:18px;
+
+    top:18px;
+
+    color:#23d8ff;
+
+}
+
+#togglePassword{
+
+    position:absolute;
+
+    right:18px;
+
+    top:18px;
+
+    cursor:pointer;
+
+    color:#23d8ff;
+
+}
+
+/* ==========================================
+   Remember Me
+========================================== */
+
+.options{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:28px;
+
+    font-size:14px;
+
+}
+
+.options a{
+
+    color:#23d8ff;
+
+    text-decoration:none;
+
+}
+
+.options label{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+}
+
+/* ==========================================
+   Button
+========================================== */
+
+button{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:linear-gradient(
+        90deg,
+        #00b4ff,
+        #005eff
+    );
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 10px 25px rgba(0,170,255,.35);
+
+}
+
+/* ==========================================
+   Bottom Link
+========================================== */
+
+.bottom{
+
+    margin-top:25px;
+
+    text-align:center;
+
+}
+
+.bottom a{
+
+    color:#23d8ff;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+.login-success{
+
+    animation:fadeOut .8s forwards;
+
+}
+
+@keyframes fadeOut{
+
+    from{
+
+        opacity:1;
+        transform:scale(1);
+
+    }
+
+    to{
+
+        opacity:0;
+        transform:scale(.95);
+
+    }
+
+}

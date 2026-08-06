@@ -1,0 +1,10 @@
+Flask
+Flask-Cors
+requests
+python-whois
+tldextract
+joblib
+numpy
+pandas
+scikit-learn
+python-dotenv

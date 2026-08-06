@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard AI - AI Phishing Detection System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+    <div class="nav-left">
+
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>PhishGuard AI</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#scanner">Scanner</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#history">History</a>
+            <a href="#about">About</a>
+        </nav>
+
+    </div>
+
+    <div class="nav-right">
+
+        <button class="icon-btn">
+            <i class="fa-solid fa-bell"></i>
+        </button>
+
+        <div class="profile-dropdown">
+
+            <button class="profile-btn">
+
+                <div class="avatar">
+                    S
+                </div>
+
+                <div class="profile-info">
+                    <strong>Sushree</strong>
+                    <small>Cyber Analyst</small>
+                </div>
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </button>
+
+            <div class="dropdown-menu">
+
+                <a href="#">👤 My Profile</a>
+
+                <a href="#">⚙ Settings</a>
+
+                <a href="#history">📜 Scan History</a>
+
+                <a href="#" onclick="downloadReport()">
+                    📄 Download Report
+                </a>
+
+                <a href="login.html">
+                    🚪 Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-left">
+            <span class="tag">AI Powered Cyber Security</span>
+
+            <h1>AI-Based<br>Phishing Detection<br>System</h1>
+
+            <p>
+                Your First Line of Defence in the Digital World.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#scanner" class="primary-btn">Start Scanning</a>
+                <a href="#about" class="secondary-btn">Learn More</a>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="security-card">
+                <h3>Threat Intelligence</h3>
+
+                <div class="status safe">✓ Protected</div>
+
+                <div class="metric">AI Detection Engine</div>
+                <div class="metric">VirusTotal Validation</div>
+                <div class="metric">WHOIS Domain Intelligence</div>
+                <div class="metric">Email Threat Analysis</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURE STRIP -->
+    <div class="feature-buttons">
+
+    <button class="feature-pill"
+        onclick="openFeatureBox('ai')">
+        🤖 AI Detection Engine
+    </button>
+
+    <button class="feature-pill"
+        onclick="openFeatureBox('url')">
+        🌐 URL Feature Analysis
+    </button>
+
+    <button class="feature-pill"
+        onclick="openFeatureBox('virustotal')">
+        🛡️ VirusTotal Validation
+    </button>
+
+    <button class="feature-pill"
+        onclick="openFeatureBox('whois')">
+        🔎 WHOIS Intelligence
+    </button>
+
+    <button class="feature-pill"
+        onclick="openFeatureBox('email')">
+        📧 Email Threat Analysis
+    </button>
+
+</div>
+<!-- Feature Information Popup -->
+
+<div id="featureOverlay"
+     class="feature-overlay"
+     onclick="closeFeatureBox(event)">
+
+    <div class="feature-cloud-box">
+
+        <button
+    class="feature-close"
+    onclick="forceCloseFeatureBox()">
+    ×
+        </button>
+
+        <div
+            id="featureIcon"
+            class="feature-popup-icon">
+        </div>
+
+        <h2 id="featureTitle"></h2>
+
+        <p id="featureDescription"></p>
+
+        <div
+            id="featureDetails"
+            class="feature-details">
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- SCANNER -->
+    <!-- ==========================
+    THREAT SCANNER
+========================== -->
+
+<section class="scanner-section" id="scanner">
+
+    <div class="section-title">
+
+        <h2>Threat Scanner</h2>
+
+        <p>Analyze websites and email addresses using AI, WHOIS Intelligence and VirusTotal.</p>
+
+    </div>
+
+    <div class="scanner-grid">
+
+        <!-- Website Scanner -->
+
+        <div class="scanner-card">
+
+            <div class="scanner-header">
+                🌐 Website Scanner
+            </div>
+
+            <input
+                type="text"
+                id="urlInput"
+                placeholder="https://example.com">
+
+            <button id="scanWebsiteBtn" onclick="checkWebsite()">
+                Analyze Website
+            </button>
+
+            <div id="websiteLoading" class="loading-box">
+
+                <div class="loader"></div>
+
+                <p>Running AI Analysis...</p>
+
+            </div>
+
+            <div id="result" class="result-box"></div>
+
+        </div>
+
+        <!-- Email Scanner -->
+
+        <div class="scanner-card">
+
+            <div class="scanner-header">
+                📧 Email Scanner
+            </div>
+
+            <input
+                type="text"
+                id="emailInput"
+                placeholder="example@gmail.com">
+
+            <button id="scanEmailBtn" onclick="checkEmail()">
+                Analyze Email
+            </button>
+
+            <div id="emailLoading" class="loading-box">
+
+                <div class="loader"></div>
+
+                <p>Checking Email...</p>
+
+            </div>
+
+            <div id="emailResult" class="result-box"></div>
+
+        </div>
+
+    </div>
+
+</section>
+    <!-- DASHBOARD -->
+    <section class="dashboard-section" id="dashboard">
+        <div class="section-heading">
+            <h2>Threat Intelligence Dashboard</h2>
+            <p class="section-subtitle">
+                Live overview of phishing detections and safe scan activity.
+            </p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3 id="totalScans">0</h3>
+                <p>Total Scans</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="phishingCount">0</h3>
+                <p>Threats Detected</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 id="safeCount">0</h3>
+                <p>Safe Websites</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="history-section" id="history">
+        <div class="history-header">
+            <div>
+                <h2>Scan History</h2>
+                <p class="section-subtitle">
+                    Recent scan results generated by the phishing detection engine.
+                </p>
+            </div>
+
+            <button onclick="downloadReport()" class="download-btn">
+                Download Security Report
+            </button>
+        </div>
+
+        <div class="table-wrapper">
+            <table id="historyTable">
+                <thead>
+                    <tr>
+                        <th>Target</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- JS will append rows here -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+        <div class="section-heading">
+            <h2>About The Project</h2>
+            <p class="section-subtitle">
+                A final-year cybersecurity project focused on real-time phishing detection.
+            </p>
+        </div>
+
+        <div class="about-simple">
+            <p>
+                The AI-Based Phishing Detection System is a cybersecurity solution developed
+                to identify phishing websites and suspicious email domains using Machine Learning,
+                URL feature extraction, WHOIS intelligence, and VirusTotal threat analysis.
+            </p>
+
+            <p>
+                Phishing attacks remain one of the most common cybersecurity threats. This project
+                focuses on real-time threat detection by analyzing URL behavior, domain characteristics,
+                suspicious keywords, SSL indicators, and external threat intelligence sources to classify
+                malicious activity.
+            </p>
+        </div>
+
+        <div class="about-features-line">
+            <span>Machine Learning Detection</span>
+            <span>URL Risk Scoring</span>
+            <span>WHOIS Intelligence</span>
+            <span>VirusTotal Validation</span>
+            <span>Email Threat Analysis</span>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h3>PhishGuard AI</h3>
+        <p>Final Year Cyber Security Project | AI-Based Phishing Detection System</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+<div class="profile-info">
+
+    <strong>Sushree</strong>
+
+    <small>Cyber Analyst</small>
+
+</div>
+</html>

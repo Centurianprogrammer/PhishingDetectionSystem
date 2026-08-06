@@ -1,0 +1,13 @@
+url_length,domain_length,path_length,query_length,fragment_length,dot_count,digit_count,digit_ratio,special_char_count,parameter_count,has_ip,has_at_symbol,double_slash,https,https_token,punycode,suspicious_keywords,suspicious_tld,subdomain_length,domain_name_length,tld_length,subdomain_count,ssl_present,ssl_valid_days,ssl_self_signed,domain_age_days,domain_expiry_days,whois_available,has_login_form,iframe_count,external_script_count,form_count,anchor_count,external_link_count,uses_eval,uses_document_write,uses_window_location,uses_settimeout,popup_detected,js_redirect_detected,dns_resolves,has_mx_record,has_ns_record,ip_count,dns_lookup_time,url_entropy,hostname_entropy,path_entropy,url,label
+18,10,0,0,0,1,0,0.0,1,0,0,0,0,1,0,0,0,0,0,6,3,0,0,0,0,0,0,1,0,0,0,1,20,15,0,0,1,1,0,1,1,1,1,5,0.0018,3.5724,2.6464,0,https://google.com,0
+18,10,0,0,0,1,0,0.0,1,0,0,0,0,1,0,0,0,0,0,6,3,0,0,0,0,0,0,1,0,0,10,5,144,89,0,0,0,0,0,0,1,1,1,1,0.002,3.6835,3.3219,0,https://github.com,0
+21,13,0,0,0,1,0,0.0,1,0,0,0,0,1,0,0,0,0,0,9,3,0,0,0,0,0,0,1,0,0,0,0,1,1,0,0,0,0,0,0,1,1,1,4,0.0017,3.5585,3.027,0,https://microsoft.com,0
+18,10,0,0,0,1,0,0.0,1,0,0,0,0,1,0,0,0,0,0,6,3,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,0.002,3.7255,3.1219,0,https://openai.com,0
+17,9,0,0,0,1,0,0.0,1,0,0,0,0,1,0,0,0,0,0,5,3,0,0,0,0,0,0,1,0,0,13,1,141,26,0,0,0,1,0,0,1,1,1,2,0.0017,3.5725,2.9477,0,https://apple.com,0
+18,10,0,0,0,1,0,0.0,1,0,0,0,0,1,0,0,0,0,0,6,3,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,3,0.0021,3.6144,2.7219,0,https://amazon.com,0
+20,12,0,0,0,1,0,0.0,1,0,0,0,0,1,0,0,0,0,0,8,3,0,0,0,0,0,0,1,1,0,48,1,33,24,0,0,0,0,0,0,1,1,1,2,0.0017,3.7842,3.0221,0,https://facebook.com,0
+25,17,0,0,0,1,0,0.0,1,0,0,0,0,1,0,0,0,0,0,13,3,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0.0021,4.0235,3.6901,0,https://stackoverflow.com,0
+24,16,0,0,0,1,0,0.0,2,0,0,0,0,1,0,0,1,1,0,12,3,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,3.9702,3.5,0,https://paypal-login.xyz,1
+31,23,0,0,0,1,0,0.0,3,0,0,0,0,1,0,0,1,1,0,19,3,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,4.3248,4.1429,0,https://secure-update-login.xyz,1
+32,24,0,0,0,1,0,0.0,2,0,0,0,0,1,0,0,1,1,0,20,3,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,4.2028,3.8554,0,https://account-verification.xyz,1
+31,23,0,0,0,1,0,0.0,3,0,0,0,0,1,0,0,1,1,0,19,3,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,4.1313,3.8492,0,https://login-paypal-update.xyz,1
