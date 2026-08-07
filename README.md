@@ -1,12 +1,12 @@
-# 🛡️ PhishGuard AI
+# PhishGuard AI
 
 An AI-powered phishing detection system that analyzes suspicious websites and email addresses using Machine Learning, WHOIS intelligence, VirusTotal integration, and domain reputation analysis.
 
 ---
 
-## 📌 Features
+## Features
 
-### 🌐 Website Scanner
+### Website Scanner
 - AI-based phishing URL detection
 - WHOIS domain intelligence
 - VirusTotal malware analysis
@@ -15,7 +15,7 @@ An AI-powered phishing detection system that analyzes suspicious websites and em
 - AI prediction confidence
 - Beautiful dashboard with color-coded results
 
-### 📧 Email Scanner
+###  Email Scanner
 - Email format validation
 - Suspicious keyword detection
 - Domain WHOIS analysis
@@ -26,7 +26,7 @@ An AI-powered phishing detection system that analyzes suspicious websites and em
   - 🟠 Suspicious
   - 🔴 Phishing
 
-### 📊 Dashboard
+### Dashboard
 - Total scans
 - Safe detections
 - Suspicious detections
@@ -36,7 +36,7 @@ An AI-powered phishing detection system that analyzes suspicious websites and em
 
 ---
 
-## 🛠 Tech Stack
+##  Tech Stack
 
 ### Frontend
 - HTML5
@@ -55,7 +55,7 @@ An AI-powered phishing detection system that analyzes suspicious websites and em
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 PhishingDetectionSystem/
@@ -87,7 +87,7 @@ PhishingDetectionSystem/
 
 ---
 
-## 🚀 Installation
+## Installation
 
 ### Clone Repository
 
@@ -132,7 +132,7 @@ using VS Code Live Server.
 
 ---
 
-## 🎯 Future Enhancements
+## Future Enhancements
 
 - User Authentication
 - Database Integration
@@ -145,7 +145,7 @@ using VS Code Live Server.
 
 ---
 
-## 👩‍💻 Developed By
+## Developed By
 
 **Sushree Satabdi**
 
@@ -153,6 +153,3 @@ B.Tech Computer Science
 
 Cyber Security Enthusiast
 
----
-
-## ⭐ If you like this project, don't forget to star the repository.
