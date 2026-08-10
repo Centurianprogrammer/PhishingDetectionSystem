@@ -198,7 +198,7 @@ function displayWebsiteResult(resultBox, data) {
 
         <div class="result-card">
 
-            <h3>🌍 WHOIS Intelligence</h3>
+            <h3><i class="fa-solid fa-globe"></i> WHOIS Intelligence</h3>
 
             <p><strong>Domain:</strong> ${escapeHTML(displayValue(whois.domain))}</p>
 
@@ -214,7 +214,7 @@ function displayWebsiteResult(resultBox, data) {
 
         <div class="result-card">
 
-            <h3>🦠 VirusTotal</h3>
+            <i class="fa-solid fa-shield-virus"></i>
 
             <p>🔴 Malicious : ${escapeHTML(String(virustotal.malicious ?? 0))}</p>
 
@@ -228,7 +228,7 @@ function displayWebsiteResult(resultBox, data) {
 
         <div class="result-card">
 
-            <h3>🤖 AI Detection</h3>
+            <i class="fa-solid fa-robot"></i>
 
             ${mlHTML}
 
@@ -238,7 +238,7 @@ function displayWebsiteResult(resultBox, data) {
 
         <div class="result-card">
 
-            <h3>📋 Analysis</h3>
+            <i class="fa-solid fa-file-lines"></i>
 
             <ul>
 
@@ -596,4 +596,69 @@ function escapeHTML(value) {
         .replaceAll(">", "&gt;")
         .replaceAll('"', "&quot;")
         .replaceAll("'", "&#039;");
+}
+// ------------------------------
+// Logged-in User
+// ------------------------------
+
+window.addEventListener("DOMContentLoaded", () => {
+
+    const loggedInUser = JSON.parse(
+        localStorage.getItem("loggedInUser")
+    );
+
+    if (!loggedInUser) {
+
+        window.location.href = "login.html";
+
+        return;
+
+    }
+
+    const userName =
+        document.getElementById("userName");
+
+    const userRole =
+        document.getElementById("userRole");
+
+    const userAvatar =
+    document.getElementById("userAvatar");
+
+    if (userName) {
+
+        userName.textContent =
+            loggedInUser.name;
+
+    }
+
+    if (userAvatar) {
+
+    userAvatar.textContent =
+        loggedInUser.name
+            .charAt(0)
+            .toUpperCase();
+
+    }
+
+    if (userRole) {
+
+        userRole.textContent =
+            loggedInUser.role;
+
+    }
+
+});
+// ------------------------------
+// Logout
+// ------------------------------
+
+function logout() {
+
+    localStorage.removeItem(
+        "loggedInUser"
+    );
+
+    window.location.href =
+        "login.html";
+
 }

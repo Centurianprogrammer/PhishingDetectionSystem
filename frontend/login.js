@@ -1,17 +1,29 @@
-function login(){
+function login() {
 
-const email=document.getElementById("email").value;
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
 
-const password=document.getElementById("password").value;
+    if (email === "" || password === "") {
+        alert("Please fill all fields.");
+        return;
+    }
 
-if(email===""||password===""){
+    // Get registered users
+    const users = JSON.parse(localStorage.getItem("users")) || [];
 
-alert("Please fill all fields.");
+    // Find matching user
+    const user = users.find(
+        u => u.email === email && u.password === password
+    );
 
-return;
+    if (!user) {
+        alert("Invalid Email or Password.");
+        return;
+    }
 
-}
+    // Save logged-in user
+    localStorage.setItem("loggedInUser", JSON.stringify(user));
 
-window.location.href="dashboard.html";
-
+    // Redirect
+    window.location.href = "index.html";
 }

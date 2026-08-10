@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | PhishGuard AI</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="profile.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Background -->
+
+    <div class="background"></div>
+
+    <!-- Navigation -->
+
+    <nav class="navbar">
+
+        <div class="nav-logo">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <span>PhishGuard AI</span>
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="profile.html" class="active">
+                <i class="fa-solid fa-user"></i>
+                Profile
+            </a>
+
+            <a href="#" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Profile -->
+
+    <main class="profile-page">
+
+        <div class="profile-container">
+
+            <!-- Profile Header -->
+
+            <section class="profile-header">
+
+                <div class="profile-avatar" id="profileAvatar">
+                    U
+                </div>
+
+                <div>
+
+                    <h1 id="profileName">
+                        User
+                    </h1>
+
+                    <p id="profileRole">
+                        Cyber Analyst
+                    </p>
+
+                    <span class="profile-status">
+                        <i class="fa-solid fa-circle"></i>
+                        Active
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- Account Information -->
+
+            <section class="profile-card">
+
+                <div class="section-title">
+
+                    <i class="fa-solid fa-id-card"></i>
+
+                    <h2>Account Information</h2>
+
+                </div>
+
+                <div class="profile-details">
+
+                    <div class="detail-item">
+
+                        <span>
+                            <i class="fa-solid fa-user"></i>
+                            Full Name
+                        </span>
+
+                        <strong id="profileFullName">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <span>
+                            <i class="fa-solid fa-envelope"></i>
+                            Email
+                        </span>
+
+                        <strong id="profileEmail">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <span>
+                            <i class="fa-solid fa-shield-halved"></i>
+                            Role
+                        </span>
+
+                        <strong id="profileRoleDetail">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="detail-item">
+
+                        <span>
+                            <i class="fa-solid fa-calendar"></i>
+                            Account Created
+                        </span>
+
+                        <strong id="profileJoined">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Statistics -->
+
+            <section class="profile-card">
+
+                <div class="section-title">
+
+                    <i class="fa-solid fa-chart-simple"></i>
+
+                    <h2>Security Statistics</h2>
+
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-box">
+
+                        <i class="fa-solid fa-globe"></i>
+
+                        <strong id="websiteScans">
+                            0
+                        </strong>
+
+                        <span>
+                            Website Scans
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat-box">
+
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <strong id="emailScans">
+                            0
+                        </strong>
+
+                        <span>
+                            Email Scans
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat-box">
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        <strong id="threatsDetected">
+                            0
+                        </strong>
+
+                        <span>
+                            Threats Detected
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat-box">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <strong id="safeScans">
+                            0
+                        </strong>
+
+                        <span>
+                            Safe Scans
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Actions -->
+
+            <section class="profile-actions">
+
+                <button onclick="window.location.href='index.html'">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Back to Scanner
+
+                </button>
+
+                <button
+                    class="logout-btn"
+                    onclick="logout()">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    Logout
+
+                </button>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <script src="profile.js"></script>
+
+</body>
+
+</html>

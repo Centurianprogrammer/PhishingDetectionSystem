@@ -13,6 +13,11 @@
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 </head>
 <body>
@@ -47,13 +52,16 @@
 
             <button class="profile-btn">
 
-                <div class="avatar">
-                    S
+                <div class="avatar" id="userAvatar">
+                  U
                 </div>
 
                 <div class="profile-info">
-                    <strong>Sushree</strong>
-                    <small>Cyber Analyst</small>
+
+                 <strong id="userName">User</strong>
+
+                 <small id="userRole">Cyber Analyst</small>
+
                 </div>
 
                 <i class="fa-solid fa-chevron-down"></i>
@@ -62,7 +70,9 @@
 
             <div class="dropdown-menu">
 
-                <a href="#">👤 My Profile</a>
+                <a href="profile.html">
+                    My Profile
+                   </a>
 
                 <a href="#">⚙ Settings</a>
 
@@ -72,8 +82,10 @@
                     📄 Download Report
                 </a>
 
-                <a href="login.html">
-                    🚪 Logout
+                <a href="#" onclick="logout()">
+
+                  🚪 Logout
+
                 </a>
 
             </div>

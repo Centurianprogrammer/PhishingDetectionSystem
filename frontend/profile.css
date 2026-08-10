@@ -1,0 +1,580 @@
+/* =====================================================
+   PHISHGUARD AI - PROFILE PAGE
+   ===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: "Poppins", sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(0, 212, 255, 0.10),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(0, 140, 255, 0.08),
+            transparent 30%
+        ),
+        #061326;
+
+    color: #f5f8ff;
+}
+
+
+/* =====================================================
+   NAVBAR
+   ===================================================== */
+
+.navbar {
+    height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 7%;
+
+    background: rgba(5, 19, 38, 0.92);
+
+    border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+
+    backdrop-filter: blur(14px);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+
+/* Logo */
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    color: #ffffff;
+}
+
+.nav-logo i {
+    color: #12cfff;
+
+    font-size: 28px;
+
+    filter:
+        drop-shadow(
+            0 0 8px
+            rgba(18, 207, 255, 0.45)
+        );
+}
+
+
+/* Navigation links */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #b9c7da;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.25s ease;
+}
+
+.nav-links a i {
+    margin-right: 6px;
+}
+
+.nav-links a:hover {
+    color: #16d4ff;
+}
+
+.nav-links a.active {
+    color: #16d4ff;
+}
+
+
+/* =====================================================
+   PAGE CONTAINER
+   ===================================================== */
+
+.profile-page {
+    width: 100%;
+
+    padding: 55px 20px 80px;
+}
+
+.profile-container {
+    width: min(1050px, 100%);
+
+    margin: 0 auto;
+}
+
+
+/* =====================================================
+   PROFILE HEADER
+   ===================================================== */
+
+.profile-header {
+    display: flex;
+    align-items: center;
+
+    gap: 25px;
+
+    padding: 35px;
+
+    margin-bottom: 25px;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(20, 48, 75, 0.95),
+            rgba(10, 27, 50, 0.95)
+        );
+
+    border: 1px solid rgba(91, 124, 157, 0.30);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.30);
+}
+
+
+/* Avatar */
+
+.profile-avatar {
+    width: 105px;
+    height: 105px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #19d5ff,
+            #1685ff
+        );
+
+    color: #061326;
+
+    font-size: 42px;
+    font-weight: 700;
+
+    box-shadow:
+        0 0 25px
+        rgba(18, 207, 255, 0.30);
+}
+
+
+/* Name */
+
+.profile-header h1 {
+    margin: 0;
+
+    font-size: 32px;
+    font-weight: 700;
+
+    color: #ffffff;
+}
+
+.profile-header p {
+    margin: 4px 0 10px;
+
+    font-size: 16px;
+
+    color: #9fb2c8;
+}
+
+
+/* Active badge */
+
+.profile-status {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    background: rgba(38, 207, 135, 0.10);
+
+    color: #45d99a;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-status i {
+    font-size: 7px;
+}
+
+
+/* =====================================================
+   PROFILE CARDS
+   ===================================================== */
+
+.profile-card {
+    margin-bottom: 25px;
+
+    padding: 30px;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(17, 42, 68, 0.96),
+            rgba(11, 30, 52, 0.96)
+        );
+
+    border: 1px solid rgba(78, 111, 145, 0.32);
+
+    box-shadow:
+        0 12px 35px
+        rgba(0, 0, 0, 0.25);
+
+    transition: 0.25s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-2px);
+
+    border-color:
+        rgba(18, 207, 255, 0.25);
+}
+
+
+/* Section title */
+
+.section-title {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+}
+
+.section-title i {
+    color: #14cfff;
+
+    font-size: 21px;
+}
+
+.section-title h2 {
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 600;
+
+    color: #ffffff;
+}
+
+
+/* =====================================================
+   ACCOUNT DETAILS
+   ===================================================== */
+
+.profile-details {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    padding: 18px;
+
+    border-radius: 14px;
+
+    background: rgba(5, 20, 38, 0.55);
+
+    border: 1px solid
+        rgba(83, 117, 150, 0.20);
+}
+
+.detail-item span {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #8fa5bc;
+
+    font-size: 13px;
+}
+
+.detail-item span i {
+    color: #16cfff;
+}
+
+.detail-item strong {
+    color: #f4f8ff;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    word-break: break-word;
+}
+
+
+/* =====================================================
+   SECURITY STATISTICS
+   ===================================================== */
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 15px;
+}
+
+.stat-box {
+    padding: 23px 15px;
+
+    text-align: center;
+
+    border-radius: 16px;
+
+    background: rgba(5, 20, 38, 0.60);
+
+    border: 1px solid
+        rgba(83, 117, 150, 0.22);
+
+    transition: 0.25s ease;
+}
+
+.stat-box:hover {
+    transform: translateY(-4px);
+
+    border-color:
+        rgba(18, 207, 255, 0.35);
+
+    background:
+        rgba(10, 35, 60, 0.85);
+}
+
+.stat-box i {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: #14cfff;
+
+    font-size: 22px;
+}
+
+.stat-box strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #ffffff;
+
+    font-size: 27px;
+
+    font-weight: 700;
+}
+
+.stat-box span {
+    color: #8fa5bc;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   ACTION BUTTONS
+   ===================================================== */
+
+.profile-actions {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 10px;
+}
+
+.profile-actions button {
+    border: none;
+
+    padding: 13px 22px;
+
+    border-radius: 12px;
+
+    font-family: "Poppins", sans-serif;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+
+/* Back button */
+
+.profile-actions button:first-child {
+    background:
+        rgba(18, 207, 255, 0.12);
+
+    border: 1px solid
+        rgba(18, 207, 255, 0.25);
+
+    color: #16d4ff;
+}
+
+.profile-actions button:first-child:hover {
+    background:
+        rgba(18, 207, 255, 0.20);
+
+    transform: translateY(-2px);
+}
+
+
+/* Logout */
+
+.profile-actions .logout-btn {
+    background:
+        rgba(223, 106, 106, 0.12);
+
+    border: 1px solid
+        rgba(223, 106, 106, 0.30);
+
+    color: #df6a6a;
+}
+
+.profile-actions .logout-btn:hover {
+    background:
+        rgba(223, 106, 106, 0.20);
+
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        padding: 0 25px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .profile-page {
+        padding: 30px 15px 50px;
+    }
+
+    .profile-header {
+        padding: 25px;
+
+        gap: 18px;
+    }
+
+    .profile-avatar {
+        width: 80px;
+        height: 80px;
+
+        font-size: 32px;
+    }
+
+    .profile-header h1 {
+        font-size: 25px;
+    }
+
+    .profile-details {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .nav-logo span {
+        font-size: 18px;
+    }
+
+    .nav-links a {
+        font-size: 0;
+    }
+
+    .nav-links a i {
+        margin: 0;
+
+        font-size: 17px;
+    }
+
+    .profile-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-actions {
+        flex-direction: column;
+    }
+
+    .profile-actions button {
+        width: 100%;
+    }
+
+}

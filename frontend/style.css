@@ -1,3 +1,25 @@
+:root{
+
+--bg:#08111f;
+--card:#162436;
+--card-light:#1d3148;
+
+--text:#eef3f9;
+--text-secondary:#c7d1dc;
+
+--danger:#df6a6a;
+--danger-dark:#ba4d4d;
+
+--warning:#e6b15b;
+
+--success:#57c785;
+
+--cyan:#35c9ef;
+
+--border:rgba(255,255,255,.06);
+
+}
+
 /* =========================
    RESET + GLOBAL
 ========================= */
@@ -12,7 +34,7 @@ html {
 }
 
 body {
-    font-family: "Segoe UI", sans-serif;
+    font-family: "Inter", "Segoe UI", sans-serif;
     background: #030b1f;
     color: white;
     overflow-x: hidden;
@@ -293,7 +315,7 @@ PROFILE
 
     display:none;
 
-    box-shadow:0 20px 40px rgba(0,0,0,.3);
+    box-shadow:0 8px 18px rgba(0,0,0,.3);
 
 }
 
@@ -695,18 +717,45 @@ PROFILE
 /* =========================
    RESULT CARD UI
 ========================= */
-.scan-result {
-    margin-top: 18px;
-    padding: 22px;
-    border-radius: 18px;
-    background: rgba(11, 20, 38, 0.88);
-    border: 1px solid rgba(255,255,255,0.08);
-    box-shadow: 0 16px 34px rgba(0,0,0,0.22);
-    text-align: left;
+.scan-result{
+
+background:#111c2f;
+
+border-radius:28px;
+
+padding:34px;
+
+margin-top:35px;
+
+border:1px solid rgba(255,255,255,.05);
+
+box-shadow:
+0 25px 45px rgba(0,0,0,.22);
+
+}
+.scan-result h2{
+
+font-size:34px;
+
+font-weight:600;
+
+letter-spacing:.3px;
+
+margin-bottom:18px;
+
+}
+.result-card h3{
+
+font-size:18px;
+
+font-weight:600;
+
+margin-bottom:20px;
+
 }
 
 .scan-result.safe {
-    border-left: 4px solid #22c55e;
+    border-left: 4px solid #57c785;
 }
 
 .scan-result.danger {
@@ -1522,13 +1571,26 @@ margin-top:25px;
 
 .result-card{
 
-background:#112742;
+background:var(--card);
 
-padding:22px;
+border:1px solid var(--border);
 
-border-radius:15px;
+border-radius:22px;
 
-border:1px solid rgba(255,255,255,.08);
+padding:28px;
+
+transition:.3s;
+
+box-shadow:
+0 10px 25px rgba(0,0,0,.18);
+
+}
+
+.result-card:hover{
+
+transform:translateY(-4px);
+
+background:var(--card-light);
 
 }
 
@@ -1542,23 +1604,25 @@ color:#13d8ff;
 
 .result-card p{
 
-margin:10px 0;
+font-size:15px;
 
-line-height:1.6;
+line-height:1.8;
+
+color:#c7d1dc;
+
+margin:12px 0;
 
 }
 
 .risk-badge{
 
-background:#13d8ff;
+padding:12px 22px;
 
-color:#081321;
+border-radius:18px;
 
-padding:10px 20px;
+font-size:15px;
 
-border-radius:30px;
-
-font-weight:700;
+font-weight:600;
 
 }
 
@@ -1573,41 +1637,24 @@ padding-left:18px;
 margin-bottom:10px;
 
 }
-/* ==========================
-   RESULT COLORS
-========================== */
 
-.result-safe h2,
-.result-safe h3{
-    color:#22c55e;
-}
-
-.result-suspicious h2,
-.result-suspicious h3{
-    color:#f59e0b;
-}
-
-.result-phishing h2,
-.result-phishing h3{
-    color:#ef4444;
-}
 /* ==========================
    RESULT STATUS COLORS
 ========================== */
 
 .result-safe h2,
 .result-safe h3{
-    color:#22c55e;
+    color:#57c785;
 }
 
 .result-suspicious h2,
 .result-suspicious h3{
-    color:#f59e0b;
+    color:#e6b15b;
 }
 
 .result-phishing h2,
 .result-phishing h3{
-    color:#ef4444;
+    color:#df6a6a;
 }
 
 .result-warning h2,
@@ -1625,11 +1672,31 @@ margin-bottom:10px;
 }
 
 .risk-badge.result-phishing{
-    background:#ef4444;
+    background:#df6a6a;
     color:white;
 }
 
 .risk-badge.result-warning{
     background:#f59e0b;
     color:white;
+}
+.safe h2,
+.safe h3{
+
+color:#57c785;
+
+}
+
+.warning h2,
+.warning h3{
+
+color:#e6b15b;
+
+}
+
+.danger h2,
+.danger h3{
+
+color:#df6a6a;
+
 }
