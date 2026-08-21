@@ -1,4 +1,5 @@
 from __future__ import annotations
+from difflib import SequenceMatcher
 
 import logging
 import re
@@ -10,9 +11,25 @@ from datetime import (
 
 from typing import Any
 
+
 import whois
 logger = logging.getLogger(__name__)
 
+KNOWN_BRAND_DOMAINS = {
+    "yahoo.com": "Yahoo",
+    "gmail.com": "Google",
+    "google.com": "Google",
+    "outlook.com": "Microsoft",
+    "hotmail.com": "Microsoft",
+    "live.com": "Microsoft",
+    "microsoft.com": "Microsoft",
+    "paypal.com": "PayPal",
+    "amazon.com": "Amazon",
+    "apple.com": "Apple",
+    "icloud.com": "Apple",
+    "linkedin.com": "LinkedIn",
+    "netflix.com": "Netflix",
+}
 
 SUSPICIOUS_EMAIL_WORDS = {
     "support",
@@ -207,16 +224,13 @@ def analyze_domain_whois(
         )
 
     except Exception as error:
-        print(
-            logger.warning(
-      "Email WHOIS failed for %s: %s",
-     domain,
-     error,
-)
-        )
+        logger.warning(
+            "Email WHOIS failed for %s: %s",
+            domain,
+            error,
+    )
 
-        result["status"] = "FAILED"
-
+    result["status"] = "FAILED"
     return result
 
 
@@ -290,10 +304,37 @@ def analyze_email(
 
     risk_score = 0
     reasons = []
-    risk_score = 0
-    reasons = []
 
-    # Detect lookalike / brand impersonation
+    # -------------------------
+    # Look-alike / brand impersonation check
+    # -------------------------
+
+    for trusted_domain, brand_name in KNOWN_BRAND_DOMAINS.items():
+
+        if domain == trusted_domain:
+            continue
+
+        similarity = SequenceMatcher(
+            None,
+            domain,
+            trusted_domain
+        ).ratio()
+
+        if similarity >= 0.88:
+
+            risk_score += 50
+
+            reasons.append(
+                f"Possible {brand_name} impersonation: "
+                f"domain closely resembles {trusted_domain}"
+            )
+
+            break
+
+    # -------------------------
+    # Trusted brand keyword check
+    # -------------------------
+
     TRUSTED_BRANDS = {
         "paypal": "paypal.com",
         "google": "google.com",
@@ -304,12 +345,21 @@ def analyze_email(
     }
 
     for brand, legit_domain in TRUSTED_BRANDS.items():
+
         if brand in domain and domain != legit_domain:
+
             risk_score += 40
+
             reasons.append(
-                f"Domain resembles the trusted brand '{brand}' but is not the official domain."
+                f"Domain resembles the trusted brand "
+                f"'{brand}' but is not the official domain."
             )
+
             break
+
+    # -------------------------
+    # Suspicious email username keywords
+    # -------------------------
 
     local_tokens = set(
         filter(
@@ -322,87 +372,139 @@ def analyze_email(
     )
 
     matched_keywords = sorted(
-        SUSPICIOUS_EMAIL_WORDS.intersection(local_tokens)
+        SUSPICIOUS_EMAIL_WORDS.intersection(
+            local_tokens
+        )
     )
 
     if matched_keywords:
+
         risk_score += min(
             len(matched_keywords) * 15,
             45,
         )
 
         reasons.append(
-            "Suspicious impersonation-related keyword(s) detected in the email username: "
+            "Suspicious impersonation-related keyword(s) "
+            "detected in the email username: "
             + ", ".join(matched_keywords)
         )
 
+    # -------------------------
+    # Domain indicators
+    # -------------------------
+
     if "-" in domain:
+
         risk_score += 15
+
         reasons.append(
             "Hyphen detected in the email domain"
         )
 
-    if any(character.isdigit() for character in domain):
+    if any(
+        character.isdigit()
+        for character in domain
+    ):
+
         risk_score += 20
+
         reasons.append(
             "Numeric characters detected in the email domain"
         )
 
     if len(local_part) > 25:
+
         risk_score += 10
+
         reasons.append(
             "Unusually long email username detected"
         )
 
-    whois_result = analyze_domain_whois(domain)
+    # -------------------------
+    # WHOIS domain analysis
+    # -------------------------
 
-    domain_age = whois_result.get("domain_age")
+    whois_result = analyze_domain_whois(
+        domain
+    )
 
-    if isinstance(domain_age, int):
+    domain_age = whois_result.get(
+        "domain_age"
+    )
+
+    if isinstance(
+        domain_age,
+        int,
+    ):
 
         if domain_age < 30:
+
             risk_score += 30
+
             reasons.append(
                 "Email domain is less than 30 days old"
             )
 
         elif domain_age < 90:
+
             risk_score += 20
+
             reasons.append(
                 "Email domain was registered recently"
             )
 
         elif domain_age < 180:
+
             risk_score += 10
+
             reasons.append(
                 "Email domain is relatively new"
             )
 
     elif whois_result["status"] == "SUCCESS":
+
+        risk_score += 10
+
         reasons.append(
-            "Domain creation date was unavailable"
+            "Domain registration age could not be verified"
         )
 
     else:
-        reasons.append(
-            "WHOIS information was unavailable; domain age could not be verified"
-        )
 
-    risk_score = min(risk_score, 100)
+        risk_score += 20
+
+        reasons.append(
+            "WHOIS information was unavailable; "
+            "domain authenticity could not be verified"
+        )
+    # -------------------------
+    # Final risk calculation
+    # -------------------------
+
+    risk_score = min(
+        risk_score,
+        100
+    )
 
     if risk_score >= 60:
+
         classification = "PHISHING"
 
     elif risk_score >= 20:
+
         classification = "SUSPICIOUS"
 
     else:
+
         classification = "SAFE"
 
     if not reasons:
+
         reasons.append(
             "No major suspicious email indicators detected"
         )
+
     return {
         "success": True,
         "classification": classification,
@@ -414,3 +516,5 @@ def analyze_email(
         "reasons": reasons,
         "whois": whois_result,
     }
+
+
